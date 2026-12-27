@@ -1,0 +1,1234 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "secheaders",
+          "version": "test",
+          "informationUri": "https://github.com/thanhan92f1/secheaders",
+          "rules": [
+            {
+              "id": "coep-invalid",
+              "name": "CoepInvalid",
+              "shortDescription": {
+                "text": "Cross-Origin-Embedder-Policy value is invalid"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Embedder-Policy",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "coep-missing",
+              "name": "CoepMissing",
+              "shortDescription": {
+                "text": "Cross-Origin-Embedder-Policy is not set"
+              },
+              "help": {
+                "text": "Only needed for cross-origin isolation (SharedArrayBuffer, precise timers)."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "0.0"
+              }
+            },
+            {
+              "id": "cookie-no-httponly",
+              "name": "CookieNoHttponly",
+              "shortDescription": {
+                "text": "Cookie without HttpOnly"
+              },
+              "help": {
+                "text": "Mark cookies HttpOnly unless JavaScript must read them, especially session cookies."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "cookie-no-samesite",
+              "name": "CookieNoSamesite",
+              "shortDescription": {
+                "text": "Cookie without SameSite"
+              },
+              "help": {
+                "text": "Set SameSite=Lax or Strict explicitly to limit cross-site request forgery."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "cookie-no-secure",
+              "name": "CookieNoSecure",
+              "shortDescription": {
+                "text": "Cookie without Secure"
+              },
+              "help": {
+                "text": "Mark cookies Secure so they are never sent over plain HTTP."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "cookie-prefix-invalid",
+              "name": "CookiePrefixInvalid",
+              "shortDescription": {
+                "text": "Cookie violates its __Host-/__Secure- prefix rules"
+              },
+              "help": {
+                "text": "__Secure- cookies need Secure; __Host- cookies need Secure, Path=/ and no Domain."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "cookie-samesite-none-insecure",
+              "name": "CookieSamesiteNoneInsecure",
+              "shortDescription": {
+                "text": "SameSite=None cookie without Secure"
+              },
+              "help": {
+                "text": "Browsers reject SameSite=None cookies that are not Secure."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "coop-invalid",
+              "name": "CoopInvalid",
+              "shortDescription": {
+                "text": "Cross-Origin-Opener-Policy value is invalid"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "coop-missing",
+              "name": "CoopMissing",
+              "shortDescription": {
+                "text": "Cross-Origin-Opener-Policy is missing"
+              },
+              "help": {
+                "text": "Cross-Origin-Opener-Policy: same-origin isolates the browsing context from cross-origin popups."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "corp-invalid",
+              "name": "CorpInvalid",
+              "shortDescription": {
+                "text": "Cross-Origin-Resource-Policy value is invalid"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Resource-Policy",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "corp-missing",
+              "name": "CorpMissing",
+              "shortDescription": {
+                "text": "Cross-Origin-Resource-Policy is not set"
+              },
+              "help": {
+                "text": "Set same-origin or same-site on resources that should not be embedded by other sites."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "0.0"
+              }
+            },
+            {
+              "id": "cors-null-origin",
+              "name": "CorsNullOrigin",
+              "shortDescription": {
+                "text": "CORS allows the null origin"
+              },
+              "help": {
+                "text": "The null origin can be forged by sandboxed iframes; never allow it."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "cors-reflected-credentials",
+              "name": "CorsReflectedCredentials",
+              "shortDescription": {
+                "text": "CORS reflects any Origin with credentials"
+              },
+              "help": {
+                "text": "Any website can read authenticated responses; validate Origin against an allow-list."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "cors-reflected-origin",
+              "name": "CorsReflectedOrigin",
+              "shortDescription": {
+                "text": "CORS reflects any Origin"
+              },
+              "help": {
+                "text": "Reflecting arbitrary origins is equivalent to *; make sure the resource is meant to be public."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "cors-wildcard-credentials",
+              "name": "CorsWildcardCredentials",
+              "shortDescription": {
+                "text": "CORS wildcard combined with credentials"
+              },
+              "help": {
+                "text": "Access-Control-Allow-Origin: * must not be combined with Access-Control-Allow-Credentials: true."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "csp-base-uri",
+              "name": "CspBaseUri",
+              "shortDescription": {
+                "text": "CSP does not restrict base-uri"
+              },
+              "help": {
+                "text": "Add base-uri 'none' or 'self'; base-uri does not fall back to default-src."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "csp-missing",
+              "name": "CspMissing",
+              "shortDescription": {
+                "text": "Content-Security-Policy is missing"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "csp-no-script-restriction",
+              "name": "CspNoScriptRestriction",
+              "shortDescription": {
+                "text": "CSP does not restrict scripts"
+              },
+              "help": {
+                "text": "Add script-src or default-src; without them the policy does not mitigate XSS."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "csp-object-src",
+              "name": "CspObjectSrc",
+              "shortDescription": {
+                "text": "CSP does not set object-src 'none'"
+              },
+              "help": {
+                "text": "Add object-src 'none' (directly or via default-src 'none') to block plugin content."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "csp-report-only",
+              "name": "CspReportOnly",
+              "shortDescription": {
+                "text": "Content-Security-Policy is only report-only"
+              },
+              "help": {
+                "text": "Content-Security-Policy-Report-Only does not block anything; enforce the policy once reports are clean."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "csp-unsafe-eval",
+              "name": "CspUnsafeEval",
+              "shortDescription": {
+                "text": "CSP allows eval()"
+              },
+              "help": {
+                "text": "Remove 'unsafe-eval' from script-src."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "csp-unsafe-inline",
+              "name": "CspUnsafeInline",
+              "shortDescription": {
+                "text": "CSP allows inline scripts"
+              },
+              "help": {
+                "text": "Remove 'unsafe-inline' from script-src, or add nonces/hashes (browsers then ignore 'unsafe-inline')."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "csp-wildcard-source",
+              "name": "CspWildcardSource",
+              "shortDescription": {
+                "text": "CSP allows scripts from any host"
+              },
+              "help": {
+                "text": "Avoid *, http:, https:, data: and blob: in script-src; list hosts or use nonces with 'strict-dynamic'."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "feature-policy-deprecated",
+              "name": "FeaturePolicyDeprecated",
+              "shortDescription": {
+                "text": "Feature-Policy is deprecated"
+              },
+              "help": {
+                "text": "Feature-Policy was replaced by Permissions-Policy."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "0.0"
+              }
+            },
+            {
+              "id": "framing-missing",
+              "name": "FramingMissing",
+              "shortDescription": {
+                "text": "Clickjacking protection is missing"
+              },
+              "help": {
+                "text": "Send Content-Security-Policy: frame-ancestors 'none' (or 'self'), or X-Frame-Options: DENY."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "hsts-invalid",
+              "name": "HstsInvalid",
+              "shortDescription": {
+                "text": "Strict-Transport-Security is invalid or disabled"
+              },
+              "help": {
+                "text": "A valid max-age directive greater than zero is required, e.g. max-age=31536000; includeSubDomains."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "hsts-missing",
+              "name": "HstsMissing",
+              "shortDescription": {
+                "text": "Strict-Transport-Security is missing"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "hsts-no-include-subdomains",
+              "name": "HstsNoIncludeSubdomains",
+              "shortDescription": {
+                "text": "HSTS does not cover subdomains"
+              },
+              "help": {
+                "text": "Add includeSubDomains once every subdomain supports HTTPS; it is required for preload eligibility."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "0.0"
+              }
+            },
+            {
+              "id": "hsts-preload-invalid",
+              "name": "HstsPreloadInvalid",
+              "shortDescription": {
+                "text": "HSTS preload requested but requirements not met"
+              },
+              "help": {
+                "text": "The preload list requires max-age >= 31536000, includeSubDomains and preload; see https://hstspreload.org/."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "hsts-short-max-age",
+              "name": "HstsShortMaxAge",
+              "shortDescription": {
+                "text": "HSTS max-age is shorter than 180 days"
+              },
+              "help": {
+                "text": "Use max-age of at least 15552000 (180 days); 31536000 (one year) is the common choice."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "http-not-redirected",
+              "name": "HttpNotRedirected",
+              "shortDescription": {
+                "text": "HTTP is not redirected to HTTPS"
+              },
+              "help": {
+                "text": "Make http:// requests answer with a 301/308 redirect to the https:// URL."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "permissions-policy-missing",
+              "name": "PermissionsPolicyMissing",
+              "shortDescription": {
+                "text": "Permissions-Policy is missing"
+              },
+              "help": {
+                "text": "Disable powerful features you do not use, e.g. Permissions-Policy: camera=(), microphone=(), geolocation=()."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "plain-http",
+              "name": "PlainHttp",
+              "shortDescription": {
+                "text": "Response served over plain HTTP"
+              },
+              "help": {
+                "text": "Serve the site over HTTPS only; without TLS no other header can be trusted."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "powered-by",
+              "name": "PoweredBy",
+              "shortDescription": {
+                "text": "Header discloses the technology stack"
+              },
+              "help": {
+                "text": "Remove X-Powered-By, X-AspNet-Version and similar headers."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "referrer-policy-invalid",
+              "name": "ReferrerPolicyInvalid",
+              "shortDescription": {
+                "text": "Referrer-Policy has no valid value"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "referrer-policy-missing",
+              "name": "ReferrerPolicyMissing",
+              "shortDescription": {
+                "text": "Referrer-Policy is missing"
+              },
+              "help": {
+                "text": "Browsers default to strict-origin-when-cross-origin, but setting it explicitly protects older clients."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "referrer-policy-unsafe",
+              "name": "ReferrerPolicyUnsafe",
+              "shortDescription": {
+                "text": "Referrer-Policy leaks full URLs"
+              },
+              "help": {
+                "text": "unsafe-url and no-referrer-when-downgrade send full URLs to other origins; use strict-origin-when-cross-origin."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "server-version",
+              "name": "ServerVersion",
+              "shortDescription": {
+                "text": "Server header discloses a version"
+              },
+              "help": {
+                "text": "Remove version numbers from the Server header (e.g. nginx server_tokens off, Apache ServerTokens Prod)."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            },
+            {
+              "id": "xcto-missing",
+              "name": "XctoMissing",
+              "shortDescription": {
+                "text": "X-Content-Type-Options: nosniff is missing"
+              },
+              "help": {
+                "text": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options"
+              },
+              "helpUri": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "xfo-allow-from",
+              "name": "XfoAllowFrom",
+              "shortDescription": {
+                "text": "X-Frame-Options ALLOW-FROM is not supported"
+              },
+              "help": {
+                "text": "Modern browsers ignore ALLOW-FROM; use CSP frame-ancestors instead."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "xfo-invalid",
+              "name": "XfoInvalid",
+              "shortDescription": {
+                "text": "X-Frame-Options value is invalid"
+              },
+              "help": {
+                "text": "Use DENY or SAMEORIGIN, or CSP frame-ancestors."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "xxss-enabled",
+              "name": "XxssEnabled",
+              "shortDescription": {
+                "text": "X-XSS-Protection enables the legacy XSS auditor"
+              },
+              "help": {
+                "text": "The XSS auditor is removed from modern browsers and could introduce leaks; send 0 or drop the header and use CSP."
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "http-headers"
+                ],
+                "security-severity": "3.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "cookie-no-secure",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "testdata/headers/weak.txt: Cookie PHPSESSID is not marked Secure"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "2c031756b5da66891dc3a32291cb7d42"
+          }
+        },
+        {
+          "ruleId": "csp-unsafe-eval",
+          "ruleIndex": 20,
+          "level": "warning",
+          "message": {
+            "text": "testdata/headers/weak.txt: CSP allows eval() (value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "47791e37dbcd49e5a48ec3c5de2dfe05"
+          }
+        },
+        {
+          "ruleId": "csp-unsafe-inline",
+          "ruleIndex": 21,
+          "level": "warning",
+          "message": {
+            "text": "testdata/headers/weak.txt: CSP allows inline scripts (value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "8d2dfa600a84c64a4d3b9e0bd5f04dbc"
+          }
+        },
+        {
+          "ruleId": "framing-missing",
+          "ruleIndex": 24,
+          "level": "warning",
+          "message": {
+            "text": "testdata/headers/weak.txt: Clickjacking protection is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "96fdb82f5593cebb518c68df8acac607"
+          }
+        },
+        {
+          "ruleId": "hsts-short-max-age",
+          "ruleIndex": 29,
+          "level": "warning",
+          "message": {
+            "text": "testdata/headers/weak.txt: HSTS max-age is 3600 seconds (less than 180 days) (value: max-age=3600)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "c48bd01bc45f1d162ad772a948ffb445"
+          }
+        },
+        {
+          "ruleId": "xcto-missing",
+          "ruleIndex": 38,
+          "level": "warning",
+          "message": {
+            "text": "testdata/headers/weak.txt: X-Content-Type-Options: nosniff is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "d44b3bfd36b92989a9660cb286cbd8d5"
+          }
+        },
+        {
+          "ruleId": "cookie-no-httponly",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: Cookie PHPSESSID is not marked HttpOnly"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "ea21d04b87ff81a3d5d1fd5ef6f14338"
+          }
+        },
+        {
+          "ruleId": "cookie-no-samesite",
+          "ruleIndex": 3,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: Cookie PHPSESSID has no SameSite attribute"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "2af2df746a91dc2f11717ca8e8aade68"
+          }
+        },
+        {
+          "ruleId": "coop-missing",
+          "ruleIndex": 8,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: Cross-Origin-Opener-Policy is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "7068af8e4e742fe797d4cd3b3464b915"
+          }
+        },
+        {
+          "ruleId": "csp-base-uri",
+          "ruleIndex": 15,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: CSP does not restrict base-uri (value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "4022abf1a127b6d8507506a0711bb66c"
+          }
+        },
+        {
+          "ruleId": "csp-object-src",
+          "ruleIndex": 18,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: CSP does not set object-src 'none' (value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "d55dca6fce9371d0c84f2cdeeee0a07f"
+          }
+        },
+        {
+          "ruleId": "permissions-policy-missing",
+          "ruleIndex": 31,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: Permissions-Policy is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "3513e4ae84a1d4c93327f6a3f93f0660"
+          }
+        },
+        {
+          "ruleId": "powered-by",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: X-Powered-By discloses the technology stack (value: PHP/7.4.3)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "d02d144ed5612d523dcf4b4d86ef8da8"
+          }
+        },
+        {
+          "ruleId": "referrer-policy-missing",
+          "ruleIndex": 35,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: Referrer-Policy is missing"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "495875f8d42c35980e1267e9a29a3562"
+          }
+        },
+        {
+          "ruleId": "server-version",
+          "ruleIndex": 37,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: Server header discloses a version (value: nginx/1.18.0)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "c80d6c5707bbf47d2b6d5ba624a33679"
+          }
+        },
+        {
+          "ruleId": "xxss-enabled",
+          "ruleIndex": 41,
+          "level": "note",
+          "message": {
+            "text": "testdata/headers/weak.txt: X-XSS-Protection enables the legacy XSS auditor (value: 1; mode=block)"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "testdata/headers/weak.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "secheaders/v1": "102705f4ca87b0e8e8030a717189114b"
+          }
+        }
+      ]
+    }
+  ]
+}

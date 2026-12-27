@@ -1,0 +1,36 @@
+testdata/headers/weak.txt
+  status: 200
+  grade: F (score 3/100)
+  MEDIUM  -5   cookie-no-secure            Cookie PHPSESSID is not marked Secure
+  MEDIUM  -5   csp-unsafe-eval             CSP allows eval()
+                                           value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *
+  MEDIUM  -10  csp-unsafe-inline           CSP allows inline scripts
+                                           value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *
+  MEDIUM  -15  framing-missing             Clickjacking protection is missing
+  MEDIUM  -10  hsts-short-max-age          HSTS max-age is 3600 seconds (less than 180 days)
+                                           value: max-age=3600
+  MEDIUM  -10  xcto-missing                X-Content-Type-Options: nosniff is missing
+  LOW     -2   cookie-no-httponly          Cookie PHPSESSID is not marked HttpOnly
+  LOW     -2   cookie-no-samesite          Cookie PHPSESSID has no SameSite attribute
+  LOW     -3   coop-missing                Cross-Origin-Opener-Policy is missing
+  LOW     -5   csp-base-uri                CSP does not restrict base-uri
+                                           value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *
+  LOW     -5   csp-object-src              CSP does not set object-src 'none'
+                                           value: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *
+  LOW     -5   permissions-policy-missing  Permissions-Policy is missing
+  LOW     -5   powered-by                  X-Powered-By discloses the technology stack
+                                           value: PHP/7.4.3
+  LOW     -5   referrer-policy-missing     Referrer-Policy is missing
+  LOW     -5   server-version              Server header discloses a version
+                                           value: nginx/1.18.0
+  LOW     -5   xxss-enabled                X-XSS-Protection enables the legacy XSS auditor
+                                           value: 1; mode=block
+  INFO    0    coep-missing                Cross-Origin-Embedder-Policy is not set
+  INFO    0    corp-missing                Cross-Origin-Resource-Policy is not set
+  INFO    0    hsts-no-include-subdomains  HSTS does not cover subdomains
+                                           value: max-age=3600
+
+testdata/headers/strong.txt
+  status: 200
+  grade: A (score 100/100)
+  INFO  0  coep-missing  Cross-Origin-Embedder-Policy is not set
