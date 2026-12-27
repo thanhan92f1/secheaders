@@ -1,0 +1,170 @@
+{
+  "generator": "secheaders test",
+  "results": [
+    {
+      "target": "testdata/headers/weak.txt",
+      "status_code": 200,
+      "score": 3,
+      "grade": "F",
+      "findings": [
+        {
+          "rule": "cookie-no-secure",
+          "header": "Set-Cookie",
+          "severity": "medium",
+          "penalty": 5,
+          "message": "Cookie PHPSESSID is not marked Secure"
+        },
+        {
+          "rule": "csp-unsafe-eval",
+          "header": "Content-Security-Policy",
+          "severity": "medium",
+          "penalty": 5,
+          "message": "CSP allows eval()",
+          "value": "default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *"
+        },
+        {
+          "rule": "csp-unsafe-inline",
+          "header": "Content-Security-Policy",
+          "severity": "medium",
+          "penalty": 10,
+          "message": "CSP allows inline scripts",
+          "value": "default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *"
+        },
+        {
+          "rule": "framing-missing",
+          "header": "X-Frame-Options",
+          "severity": "medium",
+          "penalty": 15,
+          "message": "Clickjacking protection is missing"
+        },
+        {
+          "rule": "hsts-short-max-age",
+          "header": "Strict-Transport-Security",
+          "severity": "medium",
+          "penalty": 10,
+          "message": "HSTS max-age is 3600 seconds (less than 180 days)",
+          "value": "max-age=3600"
+        },
+        {
+          "rule": "xcto-missing",
+          "header": "X-Content-Type-Options",
+          "severity": "medium",
+          "penalty": 10,
+          "message": "X-Content-Type-Options: nosniff is missing"
+        },
+        {
+          "rule": "cookie-no-httponly",
+          "header": "Set-Cookie",
+          "severity": "low",
+          "penalty": 2,
+          "message": "Cookie PHPSESSID is not marked HttpOnly"
+        },
+        {
+          "rule": "cookie-no-samesite",
+          "header": "Set-Cookie",
+          "severity": "low",
+          "penalty": 2,
+          "message": "Cookie PHPSESSID has no SameSite attribute"
+        },
+        {
+          "rule": "coop-missing",
+          "header": "Cross-Origin-Opener-Policy",
+          "severity": "low",
+          "penalty": 3,
+          "message": "Cross-Origin-Opener-Policy is missing"
+        },
+        {
+          "rule": "csp-base-uri",
+          "header": "Content-Security-Policy",
+          "severity": "low",
+          "penalty": 5,
+          "message": "CSP does not restrict base-uri",
+          "value": "default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *"
+        },
+        {
+          "rule": "csp-object-src",
+          "header": "Content-Security-Policy",
+          "severity": "low",
+          "penalty": 5,
+          "message": "CSP does not set object-src 'none'",
+          "value": "default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *"
+        },
+        {
+          "rule": "permissions-policy-missing",
+          "header": "Permissions-Policy",
+          "severity": "low",
+          "penalty": 5,
+          "message": "Permissions-Policy is missing"
+        },
+        {
+          "rule": "powered-by",
+          "header": "X-Powered-By",
+          "severity": "low",
+          "penalty": 5,
+          "message": "X-Powered-By discloses the technology stack",
+          "value": "PHP/7.4.3"
+        },
+        {
+          "rule": "referrer-policy-missing",
+          "header": "Referrer-Policy",
+          "severity": "low",
+          "penalty": 5,
+          "message": "Referrer-Policy is missing"
+        },
+        {
+          "rule": "server-version",
+          "header": "Server",
+          "severity": "low",
+          "penalty": 5,
+          "message": "Server header discloses a version",
+          "value": "nginx/1.18.0"
+        },
+        {
+          "rule": "xxss-enabled",
+          "header": "X-XSS-Protection",
+          "severity": "low",
+          "penalty": 5,
+          "message": "X-XSS-Protection enables the legacy XSS auditor",
+          "value": "1; mode=block"
+        },
+        {
+          "rule": "coep-missing",
+          "header": "Cross-Origin-Embedder-Policy",
+          "severity": "info",
+          "penalty": 0,
+          "message": "Cross-Origin-Embedder-Policy is not set"
+        },
+        {
+          "rule": "corp-missing",
+          "header": "Cross-Origin-Resource-Policy",
+          "severity": "info",
+          "penalty": 0,
+          "message": "Cross-Origin-Resource-Policy is not set"
+        },
+        {
+          "rule": "hsts-no-include-subdomains",
+          "header": "Strict-Transport-Security",
+          "severity": "info",
+          "penalty": 0,
+          "message": "HSTS does not cover subdomains",
+          "value": "max-age=3600"
+        }
+      ]
+    },
+    {
+      "target": "testdata/headers/strong.txt",
+      "status_code": 200,
+      "score": 100,
+      "grade": "A",
+      "findings": [
+        {
+          "rule": "coep-missing",
+          "header": "Cross-Origin-Embedder-Policy",
+          "severity": "info",
+          "penalty": 0,
+          "message": "Cross-Origin-Embedder-Policy is not set"
+        }
+      ]
+    }
+  ]
+}
