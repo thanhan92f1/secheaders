@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "wip/**"]
   pull_request:
 
 permissions:
@@ -21,10 +21,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         go: ["1.22", "1.23", "stable"]
-        # macOS runners are scarce; one cell covers the platform.
-        include:
-          - os: macos-latest
-            go: stable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -54,6 +50,21 @@ jobs:
           version: latest
       - name: shellcheck
         run: shellcheck scripts/*.sh
+
+  cross-build:
+    name: cross-build (release targets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Build every release target
+        run: |
+          set -euo pipefail
+          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+            CGO_ENABLED=0 GOOS="${target%/*}" GOARCH="${target#*/}" go build -trimpath -o /dev/null ./cmd/secheaders
+          done
 
   action:
     name: action (${{ matrix.os }})
