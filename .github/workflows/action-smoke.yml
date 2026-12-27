@@ -1,0 +1,30 @@
+name: Action smoke test (released binary)
+
+# Run manually after publishing a release: it exercises the download and
+# checksum path of action.yml on every runner OS.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release tag to download (or "latest")
+        required: true
+        default: latest
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          version: ${{ inputs.version }}
+          headers-files: internal/cli/testdata/headers/strong.txt
+          min-grade: A
