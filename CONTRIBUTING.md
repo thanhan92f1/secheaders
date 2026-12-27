@@ -23,9 +23,9 @@ golangci-lint run
 ```
 
 CI runs vet and race-enabled tests on Linux and Windows with Go 1.22, 1.23
-and stable, and on macOS with stable. It also runs golangci-lint,
-shellcheck, the GitHub Action on all three operating systems and a gitleaks
-scan.
+and stable, a cross-build of every release target (including macOS), and
+also golangci-lint, shellcheck, the GitHub Action on Linux and Windows and a
+gitleaks scan.
 
 ## Pull requests
 
