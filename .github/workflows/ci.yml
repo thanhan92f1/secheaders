@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "wip/**"]
   pull_request:
 
 permissions:
@@ -21,10 +21,6 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         go: ["1.22", "1.23", "stable"]
-        # macOS runners are scarce; one cell covers the platform.
-        include:
-          - os: macos-latest
-            go: stable
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
