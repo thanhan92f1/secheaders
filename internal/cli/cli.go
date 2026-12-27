@@ -182,7 +182,7 @@ func (o *options) validate(urls []string) error {
 
 func checkFile(name string, stdin io.Reader, https bool) target {
 	t := target{name: name}
-	var r io.Reader = stdin
+	r := stdin
 	if name != "-" {
 		f, err := os.Open(name)
 		if err != nil {
