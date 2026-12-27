@@ -92,7 +92,7 @@ func (c *Checker) Check(ctx context.Context, rawURL string) (*Result, error) {
 	}
 	res := &Result{Target: rawURL}
 	current := u
-	var resp *http.Response
+	var resp *head
 	for hops := 0; ; hops++ {
 		resp, err = c.fetch(ctx, current, c.ProbeOrigin)
 		if err != nil {
@@ -161,7 +161,13 @@ func redirectVerdict(ok bool, res *Result) RedirectResult {
 	return RedirectMissing
 }
 
-func (c *Checker) fetch(ctx context.Context, u *url.URL, origin string) (*http.Response, error) {
+// head is the part of a response the checker keeps; the body is discarded.
+type head struct {
+	StatusCode int
+	Header     http.Header
+}
+
+func (c *Checker) fetch(ctx context.Context, u *url.URL, origin string) (*head, error) {
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.String(), nil)
 	if err != nil {
 		return nil, err
@@ -181,7 +187,7 @@ func (c *Checker) fetch(ctx context.Context, u *url.URL, origin string) (*http.R
 	// Only headers are needed; drain a little so connections can be reused.
 	_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
 	_ = resp.Body.Close()
-	return resp, nil
+	return &head{StatusCode: resp.StatusCode, Header: resp.Header}, nil
 }
 
 func isRedirect(code int) bool {

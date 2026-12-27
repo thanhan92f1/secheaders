@@ -79,11 +79,11 @@ func TestRules(t *testing.T) {
 		{name: "hsts preload without subdomains", mutate: set("Strict-Transport-Security", "max-age=31536000; preload"), want: "hsts-no-include-subdomains,hsts-preload-invalid"},
 		{name: "hsts ignored over http", mutate: del("Strict-Transport-Security"), plain: true, want: "plain-http"},
 
-		{name: "csp missing", mutate: del("Content-Security-Policy"), want: "csp-missing"},
+		{name: "csp missing", mutate: del("Content-Security-Policy"), want: "csp-missing,framing-missing"},
 		{name: "csp report only", mutate: func(h http.Header) {
 			h.Set("Content-Security-Policy-Report-Only", h.Get("Content-Security-Policy"))
 			h.Del("Content-Security-Policy")
-		}, want: "csp-report-only"},
+		}, want: "csp-report-only,framing-missing"},
 		{name: "csp no script restriction", mutate: set("Content-Security-Policy", "img-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"), want: "csp-no-script-restriction"},
 		{name: "csp unsafe inline", mutate: set("Content-Security-Policy", "default-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"), want: "csp-unsafe-inline"},
 		{name: "csp unsafe inline with nonce", mutate: set("Content-Security-Policy", "script-src 'nonce-r4nd0m' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"), want: ""},
