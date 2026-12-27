@@ -1,0 +1,15 @@
+# Binaries
+/secheaders
+/secheaders.exe
+/dist/
+*.test
+*.out
+
+# Actual output written by golden tests on mismatch
+*.got
+
+# Editors
+.idea/
+.vscode/
+*.swp
+.DS_Store

@@ -1,0 +1,3 @@
+* text=auto eol=lf
+# Saved responses keep their CRLF line endings to exercise the parser.
+internal/cli/testdata/headers/weak.txt -text
