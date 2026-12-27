@@ -34,6 +34,13 @@ jobs:
         run: go vet ./...
       - name: go test -race
         run: go test -race -count=1 ./...
+      - name: Upload golden mismatches
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-${{ matrix.os }}-${{ matrix.go }}
+          path: internal/cli/testdata/golden/*.got
+          if-no-files-found: ignore
 
   lint:
     runs-on: ubuntu-latest
@@ -45,6 +52,48 @@ jobs:
       - uses: golangci/golangci-lint-action@v8
         with:
           version: latest
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+  action:
+    name: action (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # macOS uses the same bash code path as Linux and its runners are scarce.
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Run the action from this checkout (offline input)
+        id: check
+        uses: ./
+        with:
+          version: source
+          headers-files: internal/cli/testdata/headers/strong.txt
+          min-grade: A
+          sarif-file: results.sarif
+      - name: Verify outputs
+        shell: bash
+        run: |
+          test "${{ steps.check.outputs.exit-code }}" = "0"
+          grep -q '"version": "2.1.0"' results.sarif
+      - name: A failing grade fails the step
+        id: weak
+        continue-on-error: true
+        uses: ./
+        with:
+          version: source
+          headers-files: internal/cli/testdata/headers/weak.txt
+          min-grade: B
+      - name: Verify failure was reported
+        shell: bash
+        run: |
+          test "${{ steps.weak.outcome }}" = "failure"
+          test "${{ steps.weak.outputs.exit-code }}" = "1"
 
   gitleaks:
     runs-on: ubuntu-latest

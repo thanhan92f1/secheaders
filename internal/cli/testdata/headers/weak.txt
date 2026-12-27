@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: nginx/1.18.0
+X-Powered-By: PHP/7.4.3
+Content-Type: text/html; charset=UTF-8
+Strict-Transport-Security: max-age=3600
+Content-Security-Policy: default-src 'self' 'unsafe-inline' 'unsafe-eval'; img-src *
+X-XSS-Protection: 1; mode=block
+Set-Cookie: PHPSESSID=abc123; path=/
+

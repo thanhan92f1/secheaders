@@ -1,0 +1,84 @@
+name: secheaders
+description: Check HTTP security headers (HSTS, CSP, cookies, CORS, ...) and grade them A-F, optionally as SARIF for code scanning.
+author: Nguyen Thanh An
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  urls:
+    description: Whitespace-separated list of URLs to check.
+    required: false
+    default: ""
+  headers-files:
+    description: Whitespace-separated list of saved response header files to analyse offline.
+    required: false
+    default: ""
+  min-grade:
+    description: Fail the step if any target grades below this (A, B, C, D or F). Empty disables the check.
+    required: false
+    default: ""
+  format:
+    description: Output format printed to the log (text, json or sarif).
+    required: false
+    default: text
+  sarif-file:
+    description: If set, also write SARIF 2.1.0 to this path (upload it with github/codeql-action/upload-sarif).
+    required: false
+    default: ""
+  args:
+    description: Extra command line flags, e.g. "--follow=false --timeout 30s".
+    required: false
+    default: ""
+  version:
+    description: >-
+      Release to download, e.g. v0.1.0. Defaults to the ref the action is used
+      at when that is a version tag, otherwise the latest release. Use
+      "source" to build from the action's checkout with Go instead.
+    required: false
+    default: ""
+
+outputs:
+  exit-code:
+    description: Exit status of secheaders (0 ok, 1 grade below min-grade, 2 error).
+    value: ${{ steps.run.outputs.exit-code }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install secheaders
+      shell: bash
+      env:
+        INPUT_VERSION: ${{ inputs.version }}
+        ACTION_REF: ${{ github.action_ref }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: "$ACTION_PATH/scripts/install-action.sh"
+
+    - name: Run secheaders
+      id: run
+      shell: bash
+      env:
+        INPUT_URLS: ${{ inputs.urls }}
+        INPUT_HEADERS_FILES: ${{ inputs.headers-files }}
+        INPUT_MIN_GRADE: ${{ inputs.min-grade }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
+        INPUT_ARGS: ${{ inputs.args }}
+      run: |
+        # No "set -u": bash 3.2 on macOS treats empty arrays as unbound.
+        cmd=("$SECHEADERS_BIN" --format "$INPUT_FORMAT")
+        if [ -n "$INPUT_MIN_GRADE" ]; then cmd+=(--min-grade "$INPUT_MIN_GRADE"); fi
+        if [ -n "$INPUT_SARIF_FILE" ]; then cmd+=(--sarif "$INPUT_SARIF_FILE"); fi
+        for f in $INPUT_HEADERS_FILES; do cmd+=(--headers-file "$f"); done
+        # shellcheck disable=SC2206 # word splitting of extra flags is intended
+        extra=($INPUT_ARGS)
+        cmd+=("${extra[@]}")
+        # shellcheck disable=SC2206
+        urls=($INPUT_URLS)
+        cmd+=(-- "${urls[@]}")
+        set +e
+        "${cmd[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        exit "$code"
